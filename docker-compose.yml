@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16
+    container_name: dabbaflow_db
+    environment:
+      POSTGRES_USER: dabba
+      POSTGRES_PASSWORD: dabba12
+      POSTGRES_DB: dabbaflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  api:
+    build: .
+    container_name: dabbaflow_api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://dabba:dabba123@db:5432/dabbaflow
+    depends_on:
+      - db
+volumes:
+  postgres_data:
