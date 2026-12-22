@@ -23,3 +23,12 @@ def list_plans(pincode: Optional[str] = None, diet_type: Optional[models.DietTyp
     if diet_type: q = q.filter(models.MealPlan.diet_type == diet_type)
     if max_price is not None: q = q.filter(models.MealPlan.price <= max_price)
     return q.all()
+@router.delete("/{plan_id}")
+def delete_plan(plan_id: int, db: Session = Depends(get_db)):
+    plan = db.query(models.MealPlan).filter(models.MealPlan.id == plan_id).first()
+    if not plan:
+        raise HTTPSException(status_code=404, detail="Plan not found")
+
+    plan.is_active = False
+    db.commit()
+    return {"message": "Plan deleted"}
