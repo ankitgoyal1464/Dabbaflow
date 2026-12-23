@@ -22,6 +22,7 @@ class UserCreate(BaseModel):
 
 class UserOut(UserCreate):
     id: int
+    is_active:bool
     class Config: from_attributes = True
 
 class PlanCreate(BaseModel):
@@ -31,6 +32,7 @@ class PlanCreate(BaseModel):
     price: Decimal = Field(gt=0)
     pincode: str = Field(pattern=r"^\d{6}$")
     is_active: bool = True
+    description: str = ""
 
 class PlanOut(PlanCreate):
     id: int

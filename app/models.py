@@ -35,6 +35,7 @@ class User(Base):
     phone = Column(String(15), nullable=False, unique=True, index=True)
     pincode = Column(String(6), nullable=False, index=True)
     role = Column(Enum(Role), nullable=False, default=Role.CUSTOMER)
+    is_active = Column(Boolean, default=True,nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     plans = relationship("MealPlan", back_populates="kitchen")
     subscriptions = relationship("Subscription", back_populates="user")
