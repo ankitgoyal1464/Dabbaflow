@@ -4,7 +4,7 @@ services:
     container_name: dabbaflow_db
     environment:
       POSTGRES_USER: dabba
-      POSTGRES_PASSWORD: dabba12
+      POSTGRES_PASSWORD: dabba123
       POSTGRES_DB: dabbaflow
     ports:
       - "5432:5432"

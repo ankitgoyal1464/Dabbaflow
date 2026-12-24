@@ -87,3 +87,25 @@ class DeliveryLog(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     subscription = relationship("Subscription", back_populates="deliveries")
     __table_args__ = (UniqueConstraint("subscription_id", "delivery_date", "meal_slot", name="uq_delivery_once"),)
+
+class Menu(Base):
+    __tablename__ = "menus"
+
+    id = Column(Integer, primary_key=True, index=True)
+    kitchen_id = Column(Integer, nullable=False)
+    date = Column(Date, nullable=False)
+    veg_menu = Column(String, nullable=False)
+    jain_menu = Column(String, nullable=True)
+    special_menu = Column(String, nullable=True)
+    price = Column(Integer, default=80)
+    
+class Payment(Base):
+    __tablename__ = "payments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, nullable=False)
+    subscription_id = Column(Integer, nullable=False)
+    amount = Column(Integer, nullable=False)
+    method = Column(String, default="UPI")  # UPI, CARD, CASH
+    status = Column(String, default="PENDING")  # PENDING, SUCCESS, FAILED
+    transaction_id = Column(String, nullable=True)

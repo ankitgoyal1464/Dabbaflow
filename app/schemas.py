@@ -32,7 +32,7 @@ class PlanCreate(BaseModel):
     price: Decimal = Field(gt=0)
     pincode: str = Field(pattern=r"^\d{6}$")
     is_active: bool = True
-    description: str = ""
+
 
 class PlanOut(PlanCreate):
     id: int
@@ -69,3 +69,36 @@ class KitchenSummaryOut(BaseModel):
     date: date
     total_scheduled: int
     prep: dict
+
+class MenuCreate(BaseModel):
+    kitchen_id: int
+    date: date
+    veg_menu: str
+    jain_menu: str | None = None
+    special_menu: str | None = None
+    price: int = 80
+
+class MenuOut(MenuCreate):
+    id: int
+    class Config:
+        from_attributes = True
+
+class PaymentCreate(BaseModel):
+    user_id: int
+    subscription_id: int
+    amount: int
+    method: str = "UPI"
+
+class PaymentOut(PaymentCreate):
+    id: int
+    status: str = "PENDING"
+    transaction_id: str | None = None
+    class Config:
+        from_attributes = True
+
+class DeliveryStatusOut(BaseModel):
+    id: int
+    delivery_id: int | None = None
+    status: str
+    class Config:
+        from_attributes = True
