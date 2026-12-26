@@ -95,6 +95,7 @@ class Menu(Base):
     kitchen_id = Column(Integer, nullable=False)
     date = Column(Date, nullable=False)
     veg_menu = Column(String, nullable=False)
+    nonveg_menu = Column(String,nullable=True)
     jain_menu = Column(String, nullable=True)
     special_menu = Column(String, nullable=True)
     price = Column(Integer, default=80)

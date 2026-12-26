@@ -29,7 +29,8 @@ def generate_daily(payload: schemas.GenerateDailyIn, db: Session = Depends(get_d
         stmt = insert(models.DeliveryLog).values(
             subscription_id=sub.id, delivery_date=target, meal_slot=sub.meal_slot, status=models.DeliveryStatus.SCHEDULED
         ).on_conflict_do_nothing(index_elements=["subscription_id", "delivery_date", "meal_slot"])
-        res = db.execute(stmt)
-        if res.rowcount: created += 1
+        res = db.execute(stmt.returning(models.DeliveryLog.id))
+        if res.fetchone():
+            created += 1
     db.commit()
     return {"date": target, "created": created, "skipped_paused": skipped_paused, "message": "Idempotent - dobara chalane pe duplicate nahi banega"}
